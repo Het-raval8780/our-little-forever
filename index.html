@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7f5">
+  <meta name="description" content="A little corner of the internet for Henil, made with love by Dobo.">
+  <title>Our Little Forever ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #583b43;
+      --berry: #874b5c;
+      --rose: #a65e74;
+      --muted: #986f79;
+      --paper: #fff7f5;
+      --blush: #fcebed;
+      --line: #efdadd;
+      font-family: "Poppins", sans-serif;
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+
+    .site-nav {
+      position: fixed;
+      z-index: 5;
+      inset: 0 0 auto;
+      display: flex;
+      justify-content: center;
+      gap: clamp(14px, 4vw, 36px);
+      padding: 17px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #fff7f5eF;
+      backdrop-filter: blur(12px);
+    }
+    .site-nav a {
+      color: #855462;
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      text-decoration: none;
+    }
+    .site-nav a:hover, .site-nav a:focus-visible { color: var(--rose); }
+    :focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
+
+    section { padding: 100px 22px; text-align: center; }
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 100svh;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding-top: 110px;
+      background: radial-gradient(ellipse at top, #ffe2e5, var(--paper) 65%);
+    }
+    .eyebrow {
+      color: #a46c79;
+      font-size: 10px;
+      letter-spacing: 4px;
+    }
+    h1 {
+      margin: 20px 0;
+      color: var(--berry);
+      font: 400 clamp(52px, 11vw, 88px)/1.08 "Playfair Display", serif;
+    }
+    h2 {
+      margin: 0 0 15px;
+      color: var(--berry);
+      font: 400 clamp(32px, 7vw, 40px)/1.2 "Playfair Display", serif;
+    }
+    .script { color: #c4778d; font-family: "Dancing Script", cursive; }
+    .hero-copy {
+      color: #a47780;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+    }
+    .heart { margin: 16px; color: #d98b9d; font-size: 27px; }
+    .button {
+      display: inline-block;
+      margin: 12px;
+      padding: 14px 28px;
+      border: 0;
+      border-radius: 30px;
+      background: var(--rose);
+      color: white;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-3px); background: #824458; }
+    .made-by { margin-top: 22px; font-size: 25px; }
+    .sub {
+      margin: 0 0 35px;
+      color: #a68188;
+      font-size: 12px;
+    }
+
+    .story, .reasons { background: var(--blush); }
+    .timeline {
+      max-width: 450px;
+      margin: 0 auto;
+      padding-left: 27px;
+      border-left: 1px solid #d99aa8;
+      text-align: left;
+    }
+    .event { position: relative; padding: 0 0 30px; }
+    .event:last-child { padding-bottom: 0; }
+    .event::before {
+      position: absolute;
+      left: -37px;
+      content: "♡";
+      color: #c7798d;
+      background: var(--blush);
+    }
+    .event h3 { margin: 0; color: #a45c72; font: 23px "Dancing Script", cursive; }
+    .event p { margin: 8px 0 0; color: #866c70; font-size: 12px; line-height: 2; }
+
+    .photos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 650px;
+      margin: 30px auto;
+    }
+    .photo {
+      padding: 9px 9px 16px;
+      background: white;
+      box-shadow: 0 8px 25px #87505b16;
+      transform: rotate(-2deg);
+    }
+    .photo:nth-child(even) { transform: rotate(2deg); }
+    .photo img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      background: #f5dfe2;
+    }
+    .photo p { margin: 10px 0 0; color: #9a6271; font: 18px "Dancing Script", cursive; }
+    .upload { margin: 20px; color: #956b75; font-size: 11px; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+      max-width: 550px;
+      margin: 30px auto 0;
+    }
+    .reason {
+      min-height: 100px;
+      padding: 22px 10px;
+      border: 0;
+      border-radius: 14px;
+      background: #fff9f7;
+      color: #95576b;
+      cursor: pointer;
+      font: 18px "Dancing Script", cursive;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .reason:hover { transform: scale(1.03); }
+    .reason span { display: block; margin-top: 10px; color: #b28b91; font: 11px "Poppins", sans-serif; }
+    .reason[aria-pressed="true"] { background: #f4dce2; }
+
+    .letterbox {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 30px 24px;
+      border: 1px solid #f3dce0;
+      border-radius: 5px;
+      background: white;
+      box-shadow: 0 12px 40px #89556316;
+      text-align: left;
+    }
+    .to { color: #b66f82; font: 25px "Dancing Script", cursive; }
+    .letterbox p {
+      margin-top: 20px;
+      color: #70565c;
+      font-size: 13px;
+      line-height: 2.2;
+      white-space: pre-line;
+    }
+    .signature { margin-top: 28px; color: #ad6379; text-align: right; font: 26px "Dancing Script", cursive; }
+    .surprise { background: #f9e5e9; }
+    .final-title { color: #a85870; font: clamp(38px, 9vw, 65px) "Dancing Script", cursive; }
+    .final-text { max-width: 400px; margin: 20px auto; color: #936f78; font-size: 12px; line-height: 2; }
+    #surpriseText { min-height: 36px; margin-top: 25px; font-size: 27px; }
+    footer { padding: 30px; background: #f4dfe3; color: #9c6b77; text-align: center; font-size: 11px; line-height: 1.8; }
+    .float {
+      position: fixed;
+      z-index: 4;
+      bottom: -30px;
+      pointer-events: none;
+      animation: float-up 5s linear forwards;
+    }
+    @keyframes float-up {
+      15% { opacity: .7; }
+      100% { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
+    }
+    @media (max-width: 420px) {
+      .site-nav { gap: 12px; padding-inline: 8px; }
+      .site-nav a { font-size: 9px; }
+      section { padding: 82px 18px; }
+      .photos { gap: 12px; }
+      .photo { padding: 7px 7px 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="#home">HOME</a>
+    <a href="#story">OUR STORY</a>
+    <a href="#gallery">MEMORIES</a>
+    <a href="#letter">LETTER</a>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="eyebrow">19 DECEMBER · OUR SPECIAL DAY</div>
+      <div class="heart" aria-hidden="true">♡</div>
+      <h1>Our Little<br><span class="script">Forever.</span></h1>
+      <p class="hero-copy">ONE YEAR OF US · A THOUSAND MEMORIES</p>
+      <a class="button" href="#story">OPEN OUR STORY ♡</a>
+      <div class="script made-by">Made with love, from Dobo.</div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="eyebrow">CHAPTER ONE</div>
+      <h2>Our little story</h2>
+      <p class="sub">Every moment became a memory.</p>
+      <div class="timeline">
+        <article class="event">
+          <h3>The First Hi ♡</h3>
+          <p>It all started somewhere. One little hello that became a beautiful part of our lives.</p>
+        </article>
+        <article class="event">
+          <h3>The Beautiful Moments</h3>
+          <p>All those conversations, smiles, little things and memories that made our year special.</p>
+        </article>
+        <article class="event">
+          <h3>Ups &amp; Downs</h3>
+          <p>Not every chapter was perfect, but every chapter became a part of our story.</p>
+        </article>
+        <article class="event">
+          <h3>One Year of Us</h3>
+          <p>From the first hi to the last bye, we have a story that will always mean something.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <div class="eyebrow">CHAPTER TWO</div>
+      <h2>Our memories</h2>
+      <p class="sub">Little moments, endless memories ♡</p>
+      <div class="photos">
+        <figure class="photo">
+          <img src="photos/Snapchat-1811760562.jpg" alt="Henil smiling in a favorite memory">
+          <figcaption class="script">One of my favourites ♡</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="photos/Snapchat-1110813883.jpg" alt="Another lovely photo of Henil">
+          <figcaption class="script">A memory to keep</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="photos/Snapchat-1963620612.jpg" alt="Henil relaxing at home">
+          <figcaption class="script">Just us.</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="photos/Screenshot_20260807_171226_Snapchat.jpg" alt="A happy moment outside together">
+          <figcaption class="script">Forever in my heart</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="reasons">
+      <div class="eyebrow">CHAPTER THREE</div>
+      <h2>A few little things</h2>
+      <p class="sub">Tap a card for a little surprise ♡</p>
+      <div class="cards">
+        <button class="reason" type="button" aria-pressed="false" data-message="Your smile makes ordinary days special.">01 · Your smile<span>Tap to reveal ♡</span></button>
+        <button class="reason" type="button" aria-pressed="false" data-message="Every little memory with you matters.">02 · Our memories<span>Tap to reveal ♡</span></button>
+        <button class="reason" type="button" aria-pressed="false" data-message="You will always have a special place in my heart.">03 · Your place<span>Tap to reveal ♡</span></button>
+        <button class="reason" type="button" aria-pressed="false" data-message="Because you are simply you.">04 · Just you<span>Tap to reveal ♡</span></button>
+      </div>
+    </section>
+
+    <section class="letter" id="letter">
+      <div class="eyebrow">CHAPTER FOUR · FROM MY HEART</div>
+      <h2>A letter for you</h2>
+      <p class="sub">Something I wanted to say...</p>
+      <div class="letterbox">
+        <div class="to">Henil, ♡</div>
+        <p>First of all sorry but aa website banai che. Happy anniversary to both of us and u.ik aapdo 1 year saro,kharab bathu j thayu che but ae leat aapde 1 year ma bathu j sathe joyu che First Hi thi last bye bathu j sathe joyu che vache gana ups and downs joya che but the main thing is love u so much and I never stop loving u even if I am with u or not but ha Taro best friend to rahis Taro dobo to rahis
+
+At last I want to end this with just a normal line
+
+U are my first and last love, love you henil ♡</p>
+        <div class="signature">Forever your Dobo ♡</div>
+      </div>
+    </section>
+
+    <section class="surprise">
+      <div class="eyebrow">THE LAST CHAPTER</div>
+      <div class="heart" aria-hidden="true">♡ ♡ ♡</div>
+      <div class="final-title">Happy Anniversary</div>
+      <h2 style="font-size:28px;margin-top:12px">Henil &amp; Dobo</h2>
+      <p class="final-text">One year. Countless memories.<br>A story that will always be special.<br>Thank you for being a part of my story.</p>
+      <button class="button" id="surpriseButton" type="button">ONE LAST SURPRISE ♡</button>
+      <p id="surpriseText" class="script" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>Made with ♡ by Dobo<br>19 December · Our special day</footer>
+
+  <script>
+    document.querySelectorAll(".reason").forEach((card) => {
+      card.addEventListener("click", () => {
+        card.textContent = card.dataset.message;
+        card.setAttribute("aria-pressed", "true");
+      });
+    });
+
+    function createHeart() {
+      const heart = document.createElement("span");
+      heart.className = "float";
+      heart.setAttribute("aria-hidden", "true");
+      heart.textContent = ["♡", "♥", "✿"][Math.floor(Math.random() * 3)];
+      heart.style.left = `${Math.random() * 100}vw`;
+      heart.style.fontSize = `${15 + Math.random() * 20}px`;
+      heart.style.color = "#c8758d";
+      heart.style.animationDuration = `${4 + Math.random() * 3}s`;
+      document.body.append(heart);
+      heart.addEventListener("animationend", () => heart.remove(), { once: true });
+    }
+
+    document.getElementById("surpriseButton").addEventListener("click", () => {
+      document.getElementById("surpriseText").textContent =
+        "U will always be my special one. Love you, Henil! ♡";
+      for (let i = 0; i < 25; i += 1) createHeart();
+    });
+  </script>
+</body>
+</html>
